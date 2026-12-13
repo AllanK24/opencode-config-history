@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Keep Git commits, pushes and Slurm job control with the parent.
+  // The custom specialists have their own rules in agents/*.md.
+  "agents": {
+    "general": {
+      "permissions": [
+        { "action": "shell", "resource": "*git *commit *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *push *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *merge *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *cherry-pick *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *revert *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "*sbatch *", "effect": "deny" },
+        { "action": "shell", "resource": "*salloc *", "effect": "deny" },
+        { "action": "shell", "resource": "*srun *", "effect": "deny" },
+        { "action": "shell", "resource": "*scancel *", "effect": "deny" },
+        { "action": "shell", "resource": "*scontrol *", "effect": "deny" },
+        { "action": "shell", "resource": "scontrol show *", "effect": "allow" }
+      ]
+    },
+    "explore": {
+      "permissions": [
+        { "action": "shell", "resource": "*git *commit *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *push *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *merge *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *cherry-pick *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *revert *", "effect": "deny" },
+        { "action": "shell", "resource": "*git *rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "*sbatch *", "effect": "deny" },
+        { "action": "shell", "resource": "*salloc *", "effect": "deny" },
+        { "action": "shell", "resource": "*srun *", "effect": "deny" },
+        { "action": "shell", "resource": "*scancel *", "effect": "deny" },
+        { "action": "shell", "resource": "*scontrol *", "effect": "deny" },
+        { "action": "shell", "resource": "scontrol show *", "effect": "allow" }
+      ]
+    }
+  },
+  "compaction": {
+    "auto": true,
+    // Recent history retained alongside the summary or native checkpoint.
+    "keep": { "tokens": 25000 },
+    "buffer": 20000
+  },
+  // The buffer is subtracted from each model's effective input limit.
+  // Sol is capped at 270k (~250k trigger); Astra uses its catalog limit.
+  // There is intentionally no root model or default_agent: selection stays flexible.
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.3-astra": {
+          "settings": { "compaction": { "type": "native" } }
+        },
+        // Preserve the existing catalog context/output limits when overriding input.
+        "gpt-6.1-sol": {
+          "limit": { "context": 628000, "input": 270000, "output": 128000 }
+        }
+      }
+    }
+  }
+}

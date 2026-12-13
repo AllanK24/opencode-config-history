@@ -1,0 +1,15 @@
+# Personal OpenCode runtime and authentication data are not snapshots.
+.opencode/
+backups/
+service.json
+auth.json
+credentials.json
+*.db
+*.db-*
+*.log
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+.DS_Store
